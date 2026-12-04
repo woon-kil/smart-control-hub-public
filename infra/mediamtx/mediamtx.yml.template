@@ -1,0 +1,55 @@
+###############################################
+# POC-01 MediaMTX — generated; do not commit secrets.
+logLevel: info
+logDestinations: [stdout]
+
+authMethod: internal
+authInternalUsers:
+  - user: ${MTX_PUBLISHER_USER}
+    pass: ${MTX_PUBLISHER_PASS}
+    ips: []
+    permissions:
+      - action: publish
+        path: cam1
+  - user: ${MTX_READER_USER}
+    pass: ${MTX_READER_PASS}
+    ips: []
+    permissions:
+      - action: read
+        path: cam1
+  - user: any
+    pass:
+    # Host + Docker bridge NAT (API probes from published ports are not loopback inside the container)
+    ips: ['127.0.0.1', '::1', '172.16.0.0/12', '192.168.0.0/16', '10.0.0.0/8']
+    permissions:
+      - action: api
+      - action: metrics
+      - action: pprof
+
+rtsp: yes
+rtspAddress: :8554
+rtspEncryption: "no"
+
+rtmp: no
+hls: no
+srt: no
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcEncryption: no
+webrtcAllowOrigin: '*'
+webrtcTrustedProxies: ['127.0.0.1', '::1', '172.16.0.0/12', '192.168.0.0/16', '10.0.0.0/8']
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8188
+webrtcIPsFromInterfaces: no
+webrtcAdditionalHosts: [${WEBRTC_ADDITIONAL_HOSTS}]
+# Free public STUN only (no paid TURN). Empty ICE list for pure local lab via .env override if needed.
+webrtcICEServers2:
+  - url: stun:stun.l.google.com:19302
+
+api: yes
+apiAddress: :9997
+
+paths:
+  cam1:
+    source: publisher

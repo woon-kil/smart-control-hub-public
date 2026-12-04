@@ -1,0 +1,98 @@
+# Public export allowlist (paths relative to repo root).
+# Only paths present at the pinned SHA are extracted.
+# Deny rules in scripts/lib/public_export.py always win over this list.
+#
+# Directory entries include tracked files under that prefix (git archive).
+# Do not list secrets, evidence dumps, runtime auth artifacts, or node_modules.
+
+# Root
+README.md
+AGENTS.md
+LICENSE
+tasks.yaml
+.env.example
+.gitignore
+docker-compose.demo.yml
+docker-compose.public.yml
+
+# Export tooling (self-describing public snapshot)
+config/public-export-allowlist.txt
+scripts/export-public.sh
+scripts/verify-public.sh
+scripts/lib/public_export.py
+scripts/lib/public_verify.py
+# public_negative_tests.py 는 원본 전용(실패주입 문자열 포함) — 공개 추출 제외
+docs/PUBLIC-REPOSITORY-GUIDE.md
+
+# Product docs (no evidence payloads)
+docs/PRODUCT.md
+docs/ARCHITECTURE.md
+docs/ACCEPTANCE.md
+docs/ROADMAP.md
+docs/SOURCES.md
+docs/REVIEW.md
+docs/GIT_POLICY.md
+docs/POC-01.md
+docs/POC-02.md
+docs/PORTFOLIO.md
+docs/adr/
+# DECISIONS/FINDINGS는 내부 호스트·운영 메모가 포함될 수 있어 공개 추출에서 제외.
+# 공개용 결정 요약은 PUBLIC-REPOSITORY-GUIDE.md 참고.
+
+# Backend (source + migrations only)
+backend/pom.xml
+backend/src/
+
+# Frontend SPA source (rebuild in public; never ship dist/node_modules)
+frontend/p001/package.json
+frontend/p001/package-lock.json
+frontend/p001/index.html
+frontend/p001/tsconfig.json
+frontend/p001/tsconfig.node.json
+frontend/p001/vite.config.ts
+frontend/p001/vite.legacy.config.ts
+frontend/p001/src/
+
+# Infra templates only (no runtime/, no *.generated.conf)
+infra/nginx/.gitkeep
+infra/nginx/p005-spa.conf
+infra/nginx/p005-spa.conf.template
+infra/nginx/p005-spa-https.conf.template
+infra/nginx/p005-lab-spa.conf.template
+infra/nginx/poc01.conf
+infra/nginx/poc01-external.conf
+infra/mediamtx/.gitkeep
+infra/mediamtx/mediamtx.yml.template
+infra/mediamtx/mediamtx-poc03.yml.template
+infra/public/mediamtx.yml.template
+infra/public/nginx.conf.template
+
+# Simulator / synthetic media helpers
+simulator/
+
+# Gate + public-safe ops helpers (no local secret loaders that embed live values)
+scripts/gate.sh
+scripts/gate-p001.py
+scripts/gate-p002.py
+scripts/gate-p003.py
+scripts/gate-p004.py
+scripts/gate-poc03.py
+scripts/gate-poc03.sh
+scripts/gate-failure-injection.py
+scripts/p005-nginx-render-conf.py
+scripts/p005-nginx-runtime-auth.sh
+scripts/p005-demo-db-up.sh
+scripts/seed-p005-demo.py
+scripts/seed-p002-devices.py
+scripts/p005-demo-publish-9.sh
+scripts/public-standalone-up.sh
+scripts/public-standalone-down.sh
+scripts/public-standalone-publish.sh
+scripts/public-standalone-smoke.py
+scripts/public-reproduction-verify.py
+scripts/public-reproduction-browser-verify.py
+
+# Focused automated tests (no captured evidence blobs)
+tests/e2e/
+tests/fault/
+tests/load/

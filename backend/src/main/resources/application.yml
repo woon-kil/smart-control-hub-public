@@ -1,0 +1,28 @@
+server:
+  port: 8082
+spring:
+  application:
+    name: poc02-sse
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:127.0.0.1}:${DB_PORT:5433}/${DB_NAME:sch_poc02}
+    username: ${DB_USER:sch}
+    password: ${DB_PASSWORD:sch}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+sch:
+  outbox:
+    poll-ms: 200
+    batch-size: 100
+  sse:
+    heartbeat-ms: 15000
+logging:
+  level:
+    com.sch.poc02: INFO

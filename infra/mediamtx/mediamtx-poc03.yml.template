@@ -1,0 +1,99 @@
+###############################################
+# POC-03 MediaMTX — 9 distinct publisher paths. Generated; do not commit secrets.
+logLevel: info
+logDestinations: [stdout]
+
+authMethod: internal
+authInternalUsers:
+  - user: ${MTX_PUBLISHER_USER}
+    pass: ${MTX_PUBLISHER_PASS}
+    ips: []
+    permissions:
+      - action: publish
+        path: cam1
+      - action: publish
+        path: cam2
+      - action: publish
+        path: cam3
+      - action: publish
+        path: cam4
+      - action: publish
+        path: cam5
+      - action: publish
+        path: cam6
+      - action: publish
+        path: cam7
+      - action: publish
+        path: cam8
+      - action: publish
+        path: cam9
+  - user: ${MTX_READER_USER}
+    pass: ${MTX_READER_PASS}
+    ips: []
+    permissions:
+      - action: read
+        path: cam1
+      - action: read
+        path: cam2
+      - action: read
+        path: cam3
+      - action: read
+        path: cam4
+      - action: read
+        path: cam5
+      - action: read
+        path: cam6
+      - action: read
+        path: cam7
+      - action: read
+        path: cam8
+      - action: read
+        path: cam9
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1', '172.16.0.0/12', '192.168.0.0/16', '10.0.0.0/8']
+    permissions:
+      - action: api
+      - action: metrics
+      - action: pprof
+
+rtsp: yes
+rtspAddress: :8554
+rtspEncryption: "no"
+rtmp: no
+hls: no
+srt: no
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcEncryption: no
+webrtcAllowOrigin: '*'
+webrtcTrustedProxies: ['127.0.0.1', '::1', '172.16.0.0/12', '192.168.0.0/16', '10.0.0.0/8']
+webrtcLocalUDPAddress: :8189
+webrtcLocalTCPAddress: :8188
+webrtcIPsFromInterfaces: no
+webrtcAdditionalHosts: [${WEBRTC_ADDITIONAL_HOSTS}]
+webrtcICEServers2: []
+
+api: yes
+apiAddress: :9997
+
+paths:
+  cam1:
+    source: publisher
+  cam2:
+    source: publisher
+  cam3:
+    source: publisher
+  cam4:
+    source: publisher
+  cam5:
+    source: publisher
+  cam6:
+    source: publisher
+  cam7:
+    source: publisher
+  cam8:
+    source: publisher
+  cam9:
+    source: publisher

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>POC-02 SSE Browser E2E</title>
+</head>
+<body>
+  <h1>POC-02 SSE</h1>
+  <pre id="log"></pre>
+  <script>
+    window.__e2e = {
+      seen: [],
+      dups: [],
+      businessHandled: [],
+      lastId: null,
+      connected: false,
+      closed: false,
+      errors: []
+    };
+    const logEl = document.getElementById('log');
+    function log(msg) {
+      logEl.textContent += msg + '\n';
+    }
+    const params = new URLSearchParams(location.search);
+    const lastEventId = params.get('lastEventId') || '';
+    const devicePrefix = params.get('devicePrefix') || 'e2e-cam:';
+    const url = 'http://127.0.0.1:8082/api/v1/events/stream';
+    const es = new EventSource(url + (lastEventId ? '' : ''));
+    // EventSource cannot set Last-Event-ID on first connect in all browsers via ctor;
+    // use fetch stream polyfill when lastEventId provided.
+    async function connectWithLastId(id) {
+      const headers = { 'Accept': 'text/event-stream' };
+      if (id) headers['Last-Event-ID'] = id;
+      const resp = await fetch(url, { headers });
+      const reader = resp.body.getReader();
+      const decoder = new TextDecoder();
+      let buf = '';
+      let eventName = null, eventId = null, dataLines = [];
+      window.__e2e.connected = true;
+      log('connected lastId=' + (id || ''));
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        buf += decoder.decode(value, { stream: true });
+        let idx;
+        while ((idx = buf.indexOf('\n')) >= 0) {
+          let line = buf.slice(0, idx);
+          buf = buf.slice(idx + 1);
+          if (line.endsWith('\r')) line = line.slice(0, -1);
+          if (line.startsWith('id:')) eventId = line.slice(3).trim();
+          else if (line.startsWith('event:')) eventName = line.slice(6).trim();
+          else if (line.startsWith('data:')) dataLines.push(line.slice(5).trim());
+          else if (line === '') {
+            if (eventName === 'event' && eventId && dataLines.length) {
+              try {
+                const payload = JSON.parse(dataLines.join('\n'));
+                const key = payload.deviceId + ':' + payload.sourceEventId;
+                if (key.startsWith(devicePrefix)) {
+                  if (window.__e2e.seen.includes(key)) {
+                    window.__e2e.dups.push(key);
+                  } else {
+                    window.__e2e.seen.push(key);
+                    // business handling once
+                    window.__e2e.businessHandled.push(key);
+                  }
+                  window.__e2e.lastId = eventId;
+                }
+              } catch (e) {
+                window.__e2e.errors.push(String(e));
+              }
+            }
+            eventName = null; eventId = null; dataLines = [];
+          }
+        }
+      }
+      window.__e2e.closed = true;
+      log('stream closed');
+    }
+    connectWithLastId(lastEventId).catch(e => {
+      window.__e2e.errors.push(String(e));
+      log('error ' + e);
+    });
+  </script>
+</body>
+</html>

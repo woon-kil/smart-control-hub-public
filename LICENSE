@@ -1,0 +1,23 @@
+Copyright (c) 2026 woon-kil
+
+All Rights Reserved.
+
+This repository is published for portfolio review and technical evaluation.
+Public viewing and cloning for that purpose are permitted.
+
+You may not redistribute, sublicense, sell, or use this software (or substantial
+portions of it) as the basis of a competing product or production deployment
+without prior written permission from the copyright holder.
+
+Third-party components retain their own licenses. See NOTICE (if present) and
+dependency manifests (package-lock.json, Maven POM) for upstream terms.
+OpenStreetMap tile attribution must be preserved in the UI.
+
+Demo / simulation notice:
+- Device and alarm data are synthetic.
+- Video streams are simulated (test pattern / lavfi), not live CCTV.
+- Ephemeral local credentials are generated at runtime and are not production
+  secrets. Do not treat placeholders in .env.example as production credentials.
+
+GitHub Terms of Service and applicable third-party licenses are respected and
+are not overridden by this All Rights Reserved notice.

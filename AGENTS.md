@@ -1,0 +1,15 @@
+# Agent contract
+- Product First, Risk First, Small Batch, Evidence First, Human by Exception.
+- 시작 시 docs/state.md, tasks.yaml, 해당 AC와 설계 읽기. 선행 작업 DONE만 착수 가능.
+- 기능별 브랜치; 작업 범위 밖 수정 금지. 설계 변경은 ADR 기록.
+- 영상은 MediaMTX 전담. Spring Boot는 제어 및 인증. 비밀키 커밋 금지.
+- DB 커밋과 outbox 원자성, SSE 재전송 및 중복 제거, 영상 경로별 권한 강제.
+- 실패한 테스트 삭제/완화, 빈 테스트, 가짜 증거 금지. MOCK과 REAL 분리.
+- 구현 후 실제 테스트와 SHA 기록. 독립 검수 전 READY_FOR_REVIEW, DONE 금지.
+- 운영 배포, 파괴적 DB 변경, 비밀키/외부 포트 변경, AC 완화는 사용자 승인.
+- 검수 실패 시 수정 후 동일 SHA 재검증. 반복 실패 3회면 원인과 대안 보고.
+- 초기 gate는 문서 구조 검사뿐이다. 기능별 gate 추가 전 기능 DONE 금지.
+- Git: `docs/GIT_POLICY.md` (D-010~D-020). 기능 단위 commit, 승인 원격 feature push, Draft PR+CI.
+- BLOCKED여도 안전 구현·증거는 feature push 가능. 기본 브랜치(master) 병합은 동일 SHA 제품 Gate·CI·독립 검수 PASS만. master는 GitHub 보호/Ruleset으로 직접 push·force 제한(D-019).
+- Force/파괴적 Git 기본 금지. Release·운영 배포는 사용자 승인. Release 기본 BLOCKED.
+- 독립 검수는 frozen SHA·격리 worktree·전용 증거 경로(F-014). 늦은 타 SHA 결과로 tip을 덮어쓰지 않는다.

@@ -1,0 +1,76 @@
+{
+  "tasks": [
+    {
+      "id": "POC-01",
+      "depends_on": [],
+      "title": "외부 WebRTC",
+      "acceptance": "외부망 2종에서 각 5회 재생; 첫 프레임 5초 이내 목표; 무권한 재생 거부; ICE 경로 및 실제 지연 기록",
+      "status": "DONE"
+    },
+    {
+      "id": "POC-02",
+      "depends_on": [],
+      "title": "SSE 복구",
+      "acceptance": "100개 이벤트 중 연결 단절 30초; 재접속 후 누락 0, UI 중복 0; 서버 재시작 포함",
+      "status": "DONE"
+    },
+    {
+      "id": "POC-03",
+      "depends_on": [
+        "POC-01"
+      ],
+      "title": "다중 영상",
+      "acceptance": "서로 다른 9개 테스트 스트림으로 1/4/9분할 각 5분; FPS, CPU, 메모리, 정지 횟수 기록; 목표 15fps 이상",
+      "status": "DONE"
+    },
+    {
+      "id": "P-001",
+      "depends_on": [
+        "POC-01",
+        "POC-02"
+      ],
+      "title": "최소 제품",
+      "acceptance": "장비 등록부터 알람 확인까지 실제 DB와 브라우저 E2E; 권한 위반 403; 중복 ingest 무효화; 제품 SSE 클라이언트로 100이벤트·30초 단절·누락0·UI중복0·서버재시작 복구(D-020)",
+      "status": "DONE"
+    },
+    {
+      "id": "P-002",
+      "depends_on": [
+        "P-001",
+        "POC-03"
+      ],
+      "title": "지도 관제",
+      "acceptance": "지도 마커 선택으로 영상 재생; 상태 변경 반영; 50개 가상 장비 검증",
+      "status": "DONE"
+    },
+    {
+      "id": "P-003",
+      "depends_on": [
+        "P-002"
+      ],
+      "title": "운영 안정화",
+      "acceptance": "장애 주입 및 복구; 50장비/10관제 세션/10분; 이벤트 표시 p95 1초 목표; 권한 및 감사 로그 검증",
+      "status": "DONE"
+    },
+    {
+      "id": "P-004",
+      "depends_on": [
+        "P-001"
+      ],
+      "title": "레거시 개선",
+      "acceptance": "서버 렌더링 화면에 Vue 모듈 연동; 동일 조건 전후 요청수 및 지연 실측",
+      "status": "DONE"
+    },
+    {
+      "id": "P-005",
+      "depends_on": [
+        "P-003",
+        "P-004"
+      ],
+      "title": "배포",
+      "acceptance": "외부 HTTPS 데모, 비인가 접근 차단, 재현 가이드, 시연 영상, 동일 SHA CI 및 독립 검수, 사용자 Release 승인",
+      "status": "READY",
+      "notes": "USER/PORTFOLIO/LIVE_DEMO acceptance PASS (18/18); baseline frozen at 7b445b6/14c5b19; DONE blocked until Release approval"
+    }
+  ]
+}

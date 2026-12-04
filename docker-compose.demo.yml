@@ -1,0 +1,9 @@
+# Isolated demo profile — does NOT replace sch_poc02 evidence DB.
+# Usage: ensure sch-poc02-pg is up, then:
+#   bash scripts/p005-demo-db-up.sh
+#   python3 scripts/seed-p005-demo.py
+#   VITE_API_PROXY=http://127.0.0.1:8084 npm run dev   # or rebuild SPA (nginx → :8084)
+services:
+  note:
+    image: alpine:3.20
+    command: ["echo", "sch_p005_demo is a database on sch-poc02-pg; API on host :8084"]

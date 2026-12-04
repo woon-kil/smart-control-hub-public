@@ -1,0 +1,12 @@
+.env
+.env.local
+node_modules/
+dist/
+backend/target/
+.venv/
+infra/nginx/runtime/
+*.generated.conf
+__pycache__/
+*.tsbuildinfo
+public-export/verify-report.json
+public-export/publication-gate.json

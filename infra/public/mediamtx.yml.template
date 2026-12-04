@@ -1,0 +1,65 @@
+# Public standalone MediaMTX — credentials injected at runtime (never commit).
+logLevel: info
+logDestinations: [stdout]
+
+authMethod: internal
+authInternalUsers:
+  - user: __MTX_PUBLISHER_USER__
+    pass: __MTX_PUBLISHER_PASS__
+    ips: []
+    permissions:
+      - action: publish
+  - user: __MTX_READER_USER__
+    pass: __MTX_READER_PASS__
+    ips: []
+    permissions:
+      - action: read
+  - user: any
+    pass:
+    ips: ['127.0.0.1', '::1', '172.16.0.0/12', '10.0.0.0/8']
+    permissions:
+      - action: api
+      - action: metrics
+
+rtsp: yes
+rtspAddress: :8554
+rtspEncryption: "no"
+rtmp: no
+hls: no
+srt: no
+
+webrtc: yes
+webrtcAddress: :8889
+webrtcEncryption: no
+webrtcAllowOrigin: '*'
+webrtcTrustedProxies: ['127.0.0.1', '::1', '172.16.0.0/12', '10.0.0.0/8']
+# Host-published ICE ports must match listen ports so candidates are reachable
+# without colliding with lab MediaMTX (:8188/:8189).
+webrtcLocalUDPAddress: :__ICE_UDP_PORT__
+webrtcLocalTCPAddress: :__ICE_TCP_PORT__
+webrtcIPsFromInterfaces: no
+webrtcAdditionalHosts: [127.0.0.1]
+webrtcICEServers2: []
+
+api: yes
+apiAddress: :9997
+
+paths:
+  cam1:
+    source: publisher
+  cam2:
+    source: publisher
+  cam3:
+    source: publisher
+  cam4:
+    source: publisher
+  cam5:
+    source: publisher
+  cam6:
+    source: publisher
+  cam7:
+    source: publisher
+  cam8:
+    source: publisher
+  cam9:
+    source: publisher

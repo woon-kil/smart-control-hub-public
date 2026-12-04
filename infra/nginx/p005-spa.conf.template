@@ -1,0 +1,75 @@
+# Local production SPA front door (no Vite). Docker: sch-p005-spa on :18080
+# __HOST_IP__ → host.docker.internal IPv4 only (R1 AAAA hang).
+# F-029: auth_basic + server-side MTX Authorization.
+server {
+    listen 80;
+    server_name localhost;
+    root /usr/share/nginx/html;
+    index index.html;
+
+    # Realm bump after D-SEC-03 rotation invalidates Chrome cached pre-rotation Basic.
+    auth_basic "SCH P005 Demo";
+    auth_basic_user_file /etc/nginx/htpasswd;
+
+    location /assets/ {
+        try_files $uri =404;
+        add_header Cache-Control "public, max-age=31536000, immutable";
+        add_header X-Content-Type-Options nosniff;
+    }
+
+    location = /index.html {
+        add_header Cache-Control "no-store, no-cache, must-revalidate";
+        add_header Pragma "no-cache";
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+        add_header Cache-Control "no-store";
+    }
+
+    location /api/ {
+        proxy_pass http://__HOST_IP__:8084/api/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization $http_authorization;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Connection '';
+        proxy_connect_timeout 5s;
+        proxy_buffering off;
+        proxy_cache off;
+        chunked_transfer_encoding off;
+        proxy_read_timeout 3600s;
+        proxy_send_timeout 3600s;
+    }
+
+    location /legacy/ {
+        proxy_pass http://__HOST_IP__:8084/legacy/;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization $http_authorization;
+        proxy_connect_timeout 5s;
+    }
+
+    location = /legacy-island.js {
+        proxy_pass http://__HOST_IP__:8084/legacy-island.js;
+        proxy_connect_timeout 5s;
+    }
+
+    location /mtx/ {
+        proxy_pass https://__HOST_IP__:8443/;
+        proxy_ssl_verify off;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header Authorization "__MTX_AUTHORIZATION__";
+        proxy_connect_timeout 5s;
+        proxy_read_timeout 3600s;
+        proxy_buffering off;
+    }
+
+    location = /actuator/health {
+        auth_basic off;
+        proxy_pass http://__HOST_IP__:8084/actuator/health;
+        proxy_connect_timeout 5s;
+    }
+}
